@@ -1,0 +1,43 @@
+﻿@model IEnumerable<dynamic>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Moje konzultacije";
+}
+
+<h3 class="mb-3">Moje konzultacije</h3>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Trenutno nemate konzultacija.</div>
+}
+else
+{
+    <div class="soft-card p-3">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Mentor</th>
+                    <th>Datum</th>
+                    <th>Trajanje</th>
+                    <th>Status</th>
+                    <th style="width: 220px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td>@(k.MentorIme ?? "-")</td>
+                        <td>@(k.DatumVrijeme ?? "-")</td>
+                        <td>@(k.TrajanjeMin ?? "-") min</td>
+                        <td>@(k.Status ?? "-")</td>
+                        <td class="text-end">
+                            <!-- linkovi moraju biti u navodnicima -->
+                            <a class="btn btn-sm btn-outline-secondary" href="/PublicHome/Index#mentori">Povratak</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

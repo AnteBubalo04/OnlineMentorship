@@ -1,0 +1,52 @@
+﻿@model WebApp.Models.VrstaDjelatnosti
+
+@{
+    ViewData["Title"] = "Uredi vrstu djelatnosti";
+}
+
+<h1>Uredi vrstu djelatnosti</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Naziv" class="form-label"></label>
+        <input asp-for="Naziv" class="form-control" />
+        <span asp-validation-for="Naziv" class="text-danger"></span>
+    </div>
+
+    <h4>Područja pripadajuće vrste djelatnosti</h4>
+    <div>
+        @if (Model.Podrucja != null && Model.Podrucja.Any())
+        {
+            for (int i = 0; i < Model.Podrucja.Count; i++)
+            {
+                <div class="mb-2">
+                    <input type="hidden" name="Podrucja[@i].Id" value="@Model.Podrucja.ElementAt(i).Id" />
+
+                    <label class="form-label">Naziv područja</label>
+                    <input type="text" class="form-control mb-1"
+                           name="Podrucja[@i].Naziv"
+                           value="@Model.Podrucja.ElementAt(i).Naziv" />
+
+                    <label class="form-label">Opis područja</label>
+                    <input type="text" class="form-control mb-1"
+                           name="Podrucja[@i].Opis"
+                           value="@Model.Podrucja.ElementAt(i).Opis" />
+                </div>
+            }
+        }
+        else
+        {
+            <span class="text-muted">Nema povezanih područja</span>
+        }
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Spremi promjene</button>
+    <a asp-action="Index" class="btn btn-secondary">Natrag</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

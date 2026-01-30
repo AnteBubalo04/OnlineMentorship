@@ -1,0 +1,35 @@
+﻿@model WebApp.Models.VrstaDjelatnosti
+
+@{
+    ViewData["Title"] = "Brisanje vrste djelatnosti";
+}
+
+<h1>Brisanje vrste djelatnosti</h1>
+
+<h3>Jeste li sigurni da želite obrisati ovu vrstu djelatnosti?</h3>
+
+<div class="mb-3">
+    <strong>@Model.Naziv</strong>
+</div>
+
+<h4>Pripadajuća područja koja će biti izbrisana</h4>
+@if (Model.Podrucja != null && Model.Podrucja.Any())
+{
+    <ul class="mb-3">
+        @foreach (var p in Model.Podrucja)
+        {
+            <li><strong>@p.Naziv</strong> - @p.Opis</li>
+        }
+    </ul>
+}
+else
+{
+    <span class="text-muted mb-3 d-block">Ova vrsta djelatnosti nema povezanih područja.</span>
+}
+
+<form asp-action="DeleteConfirmed" method="post"
+      onsubmit="return confirm('Ovo će obrisati vrstu djelatnosti i sva pripadajuća područja. Jeste li sigurni?');">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Obriši</button>
+    <a asp-action="Index" class="btn btn-secondary">Odustani</a>
+</form>

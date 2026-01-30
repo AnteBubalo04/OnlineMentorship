@@ -1,0 +1,41 @@
+﻿@model WebApp.Models.Mentor
+@{
+    Layout = "_Layout";
+    var vrste = (IEnumerable<WebApp.Models.VrstaDjelatnosti>)ViewBag.Vrste;
+}
+<h3>Uredi mentora</h3>
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Ime" class="form-label"></label>
+        <input asp-for="Ime" class="form-control" />
+        <span asp-validation-for="Ime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Prezime" class="form-label"></label>
+        <input asp-for="Prezime" class="form-control" />
+        <span asp-validation-for="Prezime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Vrsta djelatnosti</label>
+        <select asp-for="VrstaDjelatnostiId" class="form-select"
+                asp-items="@(new SelectList(vrste, "Id", "Naziv"))"></select>
+        <span asp-validation-for="VrstaDjelatnostiId" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Spremi</button>
+    <a class="btn btn-secondary" href="/Mentori">Natrag</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

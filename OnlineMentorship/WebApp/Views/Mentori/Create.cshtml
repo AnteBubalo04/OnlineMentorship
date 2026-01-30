@@ -1,0 +1,74 @@
+﻿@model WebApp.Models.Mentor
+@{
+    Layout = "_Layout";
+    var vrste = (IEnumerable<WebApp.Models.VrstaDjelatnosti>)(ViewBag.Vrste ?? Enumerable.Empty<WebApp.Models.VrstaDjelatnosti>());
+}
+
+<h3>Novi mentor</h3>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        <label asp-for="Ime" class="form-label"></label>
+        <input asp-for="Ime" class="form-control" />
+        <span asp-validation-for="Ime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Prezime" class="form-label"></label>
+        <input asp-for="Prezime" class="form-control" />
+        <span asp-validation-for="Prezime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VrstaDjelatnostiId" class="form-label"></label>
+        <select asp-for="VrstaDjelatnostiId" class="form-select" id="vrstaSelect"
+                asp-items="@(new SelectList(vrste, "Id", "Naziv"))">
+            <option value="">-- Odaberi vrstu djelatnosti --</option>
+        </select>
+        <span asp-validation-for="VrstaDjelatnostiId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Područja</label>
+        <select name="odabranaPodrucja" id="podrucjeSelect" class="form-select" multiple></select>
+        <small class="form-text text-muted">Drži CTRL za odabir više područja</small>
+    </div>
+
+    <button class="btn btn-primary">Spremi</button>
+    <a class="btn btn-secondary" href="/Mentori">Natrag</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("vrstaSelect").addEventListener("change", function () {
+            const vrstaId = this.value;
+            const podrucjeSelect = document.getElementById("podrucjeSelect");
+            podrucjeSelect.innerHTML = "";
+
+            if (!vrstaId) return;
+
+            fetch(`/Mentori/GetPodrucjaByVrsta?vrstaId=${vrstaId}`)
+                .then(r => r.json())
+                .then(data => {
+                    data.forEach(p => {
+                        const opt = document.createElement("option");
+                        opt.value = p.id;
+                        opt.textContent = p.naziv;
+                        podrucjeSelect.appendChild(opt);
+                    });
+                });
+        });
+    </script>
+}

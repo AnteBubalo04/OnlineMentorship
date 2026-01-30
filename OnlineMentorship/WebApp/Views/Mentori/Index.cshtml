@@ -1,0 +1,67 @@
+﻿@model WebApp.Models.ViewModels.MentorListVM
+@{
+    Layout = "_Layout";
+}
+<h3>Mentori</h3>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input name="search" value="@Model.Search" class="form-control" placeholder="Pretraži ime/prezime/opis..." />
+    </div>
+    <div class="col-md-4">
+        <select name="podrucjeId" class="form-select">
+            <option value="">-- Sva područja --</option>
+            @foreach (var p in Model.Podrucja)
+            {
+                <option value="@p.Id" selected="@(Model.PodrucjeId == p.Id ? "selected" : null)">@p.Naziv</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<a class="btn btn-success mb-2" href="/Mentori/Create">+ Dodaj</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ime i prezime</th>
+            <th>Vrsta djelatnosti</th>
+            <th>Područja</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Items)
+        {
+            <tr>
+                <td>@m.Ime @m.Prezime</td>
+                <td>@m.VrstaDjelatnosti?.Naziv</td>
+                <td>
+                    @{
+                        var areas = m.MentorPodrucja?.Select(x => x.Podrucje?.Naziv)
+                        .Where(x => !string.IsNullOrWhiteSpace(x))
+                        .ToList() ?? new List<string>();
+                        @string.Join(", ", areas)
+                    }
+                </td>
+                <td>@m.Email</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-secondary" href="/Mentori/Edit/@m.Id">Uredi</a>
+                    <a class="btn btn-sm btn-outline-danger" href="/Mentori/Delete/@m.Id">Obriši</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between">
+    <a class="btn btn-outline-primary @(Model.HasPrev ? "" : "disabled")"
+       href="?search=@Model.Search&podrucjeId=@Model.PodrucjeId&page=@(Model.Page - 1)">Previous</a>
+    <span>Stranica @Model.Page (ukupno @Model.Total)</span>
+    <a class="btn btn-outline-primary @(Model.HasNext ? "" : "disabled")"
+       href="?search=@Model.Search&podrucjeId=@Model.PodrucjeId&page=@(Model.Page + 1)">Next</a>
+</div>

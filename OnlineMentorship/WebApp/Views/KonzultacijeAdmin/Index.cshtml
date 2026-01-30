@@ -1,0 +1,5 @@
+﻿@model List<object>
+
+<h2>Sve konzultacije (Admin)</h2>
+
+<pre style="white-space: pre-wrap;">@System.Text.Json.JsonSerializer.Serialize(Model, new System.Text.Json.JsonSerializerOptions { WriteIndented = true })</pre>

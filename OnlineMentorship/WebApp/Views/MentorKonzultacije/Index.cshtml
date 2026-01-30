@@ -1,0 +1,57 @@
+﻿@model List<WebApp.Controllers.MentorKonzultacijeController.KonzultacijaDto>
+
+<h2>Konzultacije (Mentor)</h2>
+
+@if (TempData["MentorOk"] != null)
+{
+    <div class="alert alert-success">@TempData["MentorOk"]</div>
+}
+@if (TempData["MentorError"] != null)
+{
+    <div class="alert alert-danger">@TempData["MentorError"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Korisnik</th>
+            <th>Datum</th>
+            <th>Trajanje</th>
+            <th>Status</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@(k.Korisnik != null ? $"{k.Korisnik.Ime} {k.Korisnik.Prezime}" : "-")</td>
+                <td>@k.DatumVrijeme.ToString("dd.MM.yyyy. HH:mm")</td>
+                <td>@(k.TrajanjeMin <= 0 ? 90 : k.TrajanjeMin) min</td>
+                <td>@k.Status</td>
+                <td>
+                    @if (k.Status == "Zahtjevano")
+                    {
+                        <form method="post" asp-action="SetStatus" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@k.Id" />
+                            <input type="hidden" name="status" value="Prihvaceno" />
+                            <button class="btn btn-sm btn-success">Prihvati</button>
+                        </form>
+
+                        <form method="post" asp-action="SetStatus" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@k.Id" />
+                            <input type="hidden" name="status" value="Odbijeno" />
+                            <button class="btn btn-sm btn-danger">Odbij</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

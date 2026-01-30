@@ -1,0 +1,2 @@
+C:\Users\Ante\Desktop\Output\AnteBubaloProject\OnlineMentorship\OnlineMentorship.WebAPI\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Ante\Desktop\Output\AnteBubaloProject\OnlineMentorship\OnlineMentorship.WebAPI\obj\Debug\net8.0\staticwebassets.build.json

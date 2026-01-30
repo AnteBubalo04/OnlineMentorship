@@ -1,0 +1,53 @@
+﻿@model WebApp.Controllers.ProfileVM
+@{
+    Layout = "_Layout";
+}
+<h3>Moj profil</h3>
+<div class="row">
+    <div class="col-md-6">
+        <div id="msg"></div>
+        <div class="mb-3">
+            <label class="form-label">E-mail</label>
+            <input id="email" class="form-control" value="@Model.Email" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ime</label>
+            <input id="ime" class="form-control" value="@Model.Ime" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Prezime</label>
+            <input id="prezime" class="form-control" value="@Model.Prezime" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Telefon</label>
+            <input id="telefon" class="form-control" value="@Model.Telefon" />
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()">Spremi</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        async function saveProfile(){
+          const payload = {
+            email: document.getElementById('email').value,
+            ime: document.getElementById('ime').value,
+            prezime: document.getElementById('prezime').value,
+            telefon: document.getElementById('telefon').value
+          };
+          const r = await fetch('/Profile/Update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const res = await r.json();
+          const msg = document.getElementById('msg');
+          if(res.ok){
+            msg.innerHTML = '<div class="alert alert-success">'+res.message+'</div>';
+          } else {
+            const errs = Object.entries(res.errors).map(([k,v]) => v.join('<br/>')).join('<br/>');
+            msg.innerHTML = '<div class="alert alert-danger">'+errs+'</div>';
+          }
+        }
+    </script>
+}

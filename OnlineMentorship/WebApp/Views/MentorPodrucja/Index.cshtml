@@ -1,0 +1,29 @@
+﻿@model IEnumerable<WebApp.Models.MentorPodrucje>
+@{
+    Layout = "_Layout";
+}
+<h3>Mentor–Područja</h3>
+<a class="btn btn-success mb-2" href="/MentorPodrucja/Create">+ Poveži</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Mentor</th>
+            <th>Područje</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@(x.Mentor != null ? (x.Mentor.Ime + " " + x.Mentor.Prezime) : ("#" + x.MentorId))</td>
+                <td>@x.Podrucje?.Naziv</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-danger"
+                       href="/MentorPodrucja/Delete?mentorId=@x.MentorId&podrucjeId=@x.PodrucjeId">Obriši</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

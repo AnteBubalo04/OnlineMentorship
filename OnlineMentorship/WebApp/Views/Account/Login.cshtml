@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Prijava";
+    var returnUrl = (string?)ViewData["ReturnUrl"];
+}
+
+<h2>Prijava</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" asp-action="Login">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" name="Email" type="email" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Lozinka</label>
+        <input class="form-control" name="Lozinka" type="password" required />
+    </div>
+
+    <button class="btn btn-primary">Prijava</button>
+</form>
+
+<hr />
+
+<p class="mb-0">
+    Nemate račun?
+    <a href="/Account/Register?returnUrl=@(returnUrl)">Registrirajte se</a>
+</p>

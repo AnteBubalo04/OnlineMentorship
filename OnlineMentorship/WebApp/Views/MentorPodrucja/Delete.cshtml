@@ -1,0 +1,27 @@
+﻿@model WebApp.Models.MentorPodrucje
+@{
+    Layout = "_Layout";
+}
+<h3>Obriši vezu Mentor–Područje</h3>
+
+<div class="alert alert-warning">Jeste li sigurni da želite obrisati ovu vezu?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Mentor</dt>
+    <dd class="col-sm-9">
+        @(Model.Mentor != null ? (Model.Mentor.Ime + " " + Model.Mentor.Prezime) : ("#" + Model.MentorId))
+    </dd>
+
+    <dt class="col-sm-3">Područje</dt>
+    <dd class="col-sm-9">@Model.Podrucje?.Naziv (@Model.PodrucjeId)</dd>
+</dl>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <!-- potrebno da akcija DeleteConfirmed primi composite key -->
+    <input type="hidden" name="mentorId" value="@Model.MentorId" />
+    <input type="hidden" name="podrucjeId" value="@Model.PodrucjeId" />
+
+    <button class="btn btn-danger">Obriši</button>
+    <a class="btn btn-secondary" href="/MentorPodrucja">Odustani</a>
+</form>

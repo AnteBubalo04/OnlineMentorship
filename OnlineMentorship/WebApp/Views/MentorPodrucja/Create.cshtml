@@ -1,0 +1,25 @@
+﻿@model WebApp.Models.MentorPodrucje
+@{
+    Layout = "_Layout";
+    var mentori = (IEnumerable<dynamic>)ViewBag.Mentori;
+    var podrucja = (IEnumerable<WebApp.Models.Podrucje>)ViewBag.Podrucja;
+}
+<h3>Novi odnos Mentor–Područje</h3>
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label class="form-label">Mentor</label>
+        <select asp-for="MentorId" class="form-select"
+                asp-items="@(new SelectList(mentori, "Id", "PunoIme"))"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Područje</label>
+        <select asp-for="PodrucjeId" class="form-select"
+                asp-items="@(new SelectList(podrucja, "Id", "Naziv"))"></select>
+    </div>
+    <button class="btn btn-primary">Spremi</button>
+    <a class="btn btn-secondary" href="/MentorPodrucja">Natrag</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

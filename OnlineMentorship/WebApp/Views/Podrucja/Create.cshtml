@@ -1,0 +1,30 @@
+﻿@model WebApp.Models.Podrucje
+@{
+    Layout = "_Layout";
+}
+<h3>Novo područje</h3>
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="Naziv" class="form-label"></label>
+        <input asp-for="Naziv" class="form-control" />
+        <span asp-validation-for="Naziv" class="text-danger"></span>
+
+        <label asp-for="Opis" class="form-label"></label>
+        <input asp-for="Opis" class="form-control" />
+        <span asp-validation-for="Opis" class="text-danger"></span>
+
+        <label asp-for="VrstaDjelatnostiId" class="form-label"></label>
+        <select asp-for="VrstaDjelatnostiId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.VrsteDjelatnosti, "Id", "Naziv"))">
+            <option value="">-- Odaberite vrstu djelatnosti --</option>
+        </select>
+        <span asp-validation-for="VrstaDjelatnostiId" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Spremi</button>
+    <a class="btn btn-secondary" href="/Podrucja">Natrag</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

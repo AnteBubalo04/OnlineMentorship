@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null;
+    var title = ViewData["Title"] as string ?? "Online Mentorship";
+}
+
+<!doctype html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="/PublicHome/Index">Online Mentorship</a>
+
+            <div class="ms-auto d-flex gap-2">
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <a class="btn btn-outline-secondary" href="/MyKonzultacije/Index">Moje konzultacije</a>
+                    <a class="btn btn-outline-danger" href="/Account/Logout">Odjava</a>
+                }
+                else
+                {
+                    <a class="btn btn-primary" href="/Account/Login">Prijava</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

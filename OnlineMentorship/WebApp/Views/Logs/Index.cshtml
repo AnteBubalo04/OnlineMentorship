@@ -1,0 +1,11 @@
+﻿@model IEnumerable<dynamic>
+<h2>Logs (ukupno: @ViewBag.Count)</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Timestamp</th><th>Level</th><th>Message</th></tr></thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr><td>@l.timestamp</td><td>@l.level</td><td>@l.message</td></tr>
+        }
+    </tbody>
+</table>

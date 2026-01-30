@@ -1,0 +1,324 @@
+﻿@model WebApp.Models.ViewModels.PublicHomeVM
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Početna";
+    var isLoggedIn = User?.Identity?.IsAuthenticated ?? false;
+}
+
+<div class="soft-card p-4 mb-4">
+    <h2 class="mb-2">@Model.AboutTitle</h2>
+    <p class="mb-0">@Model.AboutText</p>
+</div>
+
+<!-- VRSTE DJELATNOSTI -->
+<div id="vrste" class="section-anchor mb-4">
+    <h3 class="mb-2">Naše vrste djelatnosti</h3>
+    <p class="text-muted mb-3">Odaberite vrstu djelatnosti i kliknite “Područja” za skok na pripadajuća područja.</p>
+
+    <div class="list-group">
+        @foreach (var v in Model.Vrste)
+        {
+            <div class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="me-3">
+                    <div class="fw-semibold">@v.Naziv</div>
+                    <div class="text-muted pill-note">
+                        @((v.Podrucja?.Count ?? 0)) područja
+                    </div>
+                </div>
+                <div class="d-flex gap-3">
+                    <button class="small-link js-go-areas" type="button"
+                            data-vrsta-id="@v.Id"
+                            data-vrsta-naziv="@v.Naziv">
+                        Područja
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- PODRUČJA -->
+<div id="podrucja" class="section-anchor mb-4">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+            <h3 class="mb-1">Naša područja</h3>
+            <div id="areasHint" class="text-muted pill-note"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary" type="button" id="btnClearAreas">Prikaži sva područja</button>
+    </div>
+
+    @foreach (var grp in Model.Podrucja.GroupBy(p => p.VrstaDjelatnostiId).OrderBy(g => g.Key))
+    {
+        var vrsta = Model.Vrste.FirstOrDefault(x => x.Id == grp.Key);
+        <div class="mb-4 area-group" data-vrsta-id="@grp.Key">
+            <div class="soft-card p-3">
+                <h5 class="mb-3">@vrsta?.Naziv</h5>
+
+                <div class="list-group">
+                    @foreach (var p in grp.OrderBy(x => x.Naziv))
+                    {
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="me-3">
+                                    <div class="fw-semibold" id="area-@p.Id">@p.Naziv</div>
+                                    @if (!string.IsNullOrWhiteSpace(p.Opis))
+                                    {
+                                        <div class="text-muted">@p.Opis</div>
+                                    }
+                                </div>
+                                <button class="small-link js-go-mentors" type="button"
+                                        data-podrucje-id="@p.Id"
+                                        data-podrucje-naziv="@p.Naziv">
+                                    Mentori
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+<!-- MENTORI -->
+<div id="mentori" class="section-anchor mb-4">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+            <h3 class="mb-1">Naši mentori</h3>
+            <div id="mentorsHint" class="text-muted pill-note"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary" type="button" id="btnClearMentors">Prikaži sve mentore</button>
+    </div>
+
+    <div class="soft-card p-3">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Ime</th>
+                    <th>Opis</th>
+                    <th style="width: 26%;">Područja</th>
+                    <th style="width: 14%;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model.Mentori)
+                {
+                    var mentorName = $"{m.Ime} {m.Prezime}";
+
+                    var areas = m.MentorPodrucja?
+                    .Select(mp => mp.Podrucje)
+                    .Where(p => p != null)
+                    .GroupBy(p => p!.Id)
+                    .Select(g => g.First())
+                    .OrderBy(p => p!.Naziv)
+                    .ToList() ?? new List<WebApp.Models.Podrucje?>();
+
+                    var areaIdsCsv = string.Join(",", areas.Where(a => a != null).Select(a => a!.Id));
+
+                    <tr class="mentor-row" data-area-ids="@areaIdsCsv" id="mentor-@m.Id">
+                        <td class="fw-semibold">@mentorName</td>
+                        <td>@(string.IsNullOrWhiteSpace(m.Opis) ? "-" : m.Opis)</td>
+                        <td>
+                            @if (areas.Count == 0)
+                            {
+                                <span class="text-muted">Nije povezano</span>
+                            }
+                            else
+                            {
+                                <div>
+                                    @foreach (var a in areas.Where(x => x != null))
+                                    {
+                                        <span class="badge text-bg-light me-1 mb-1">@a!.Naziv</span>
+                                    }
+                                </div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (!isLoggedIn)
+                            {
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href="/Account/Login?returnUrl=@Uri.EscapeDataString("/PublicHome/Index#mentori")">
+                                    Zakaži
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-primary js-open-booking" type="button"
+                                        data-mentor-id="@m.Id"
+                                        data-mentor-name="@mentorName">
+                                    Zakaži
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- BOOKING -->
+<div id="booking" class="section-anchor">
+    <div class="soft-card p-4">
+        <h3 class="mb-1">Zakazivanje konzultacije</h3>
+        <div id="bookingHint" class="text-muted pill-note mb-3">
+            Odaberite mentora klikom na “Zakaži”.
+        </div>
+
+        @if (TempData["BookingError"] != null)
+        {
+            <div class="alert alert-danger">@TempData["BookingError"]</div>
+        }
+        @if (TempData["BookingOk"] != null)
+        {
+            <div class="alert alert-success">@TempData["BookingOk"]</div>
+        }
+
+        <form method="post" action="/Booking/Request">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">Mentor</label>
+                    <input id="bookingMentor" class="form-control" readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Datum</label>
+                    <input id="bookingDate" name="Datum" type="date" class="form-control" required />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Vrijeme</label>
+                    <input id="bookingTime" name="Vrijeme" type="time" class="form-control" required />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Trajanje</label>
+                    <select name="TrajanjeMin" class="form-select">
+                        <option value="30">30 min</option>
+                        <option value="60">60 min</option>
+                        <option value="90" selected>90 min</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Opis</label>
+                    <textarea name="Opis" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Napomena</label>
+                    <textarea name="Napomena" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end">
+                    <button class="btn btn-success" type="submit">Pošalji zahtjev</button>
+                </div>
+            </div>
+
+            <input type="hidden" id="bookingMentorId" name="MentorId" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            function goToAreas(vrstaId, vrstaNaziv) {
+                var hint = document.getElementById('areasHint');
+                if (hint) {
+                    hint.textContent = 'Prikazana su područja za: ' + (vrstaNaziv || '') + '. (Možeš skrolati gore/dolje i vidjeti i druge grupe.)';
+                }
+
+                document.querySelectorAll('.area-group').forEach(function (g) {
+                    var id = g.getAttribute('data-vrsta-id');
+                    g.style.display = (id === String(vrstaId)) ? '' : 'none';
+                });
+
+                var target = document.getElementById('podrucja');
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function clearAreasFilter() {
+                var hint = document.getElementById('areasHint');
+                if (hint) hint.textContent = '';
+                document.querySelectorAll('.area-group').forEach(function (g) { g.style.display = ''; });
+            }
+
+            function goToMentors(podrucjeId, podrucjeNaziv) {
+                var hint = document.getElementById('mentorsHint');
+                if (hint) {
+                    hint.textContent = 'Prikazani su mentori za područje: ' + (podrucjeNaziv || '') + '. (Možeš “Prikaži sve mentore” za reset.)';
+                }
+
+                document.querySelectorAll('.mentor-row').forEach(function (r) {
+                    var csv = (r.getAttribute('data-area-ids') || '')
+                        .split(',')
+                        .map(function (x) { return x.trim(); })
+                        .filter(function (x) { return !!x; });
+
+                    r.style.display = csv.includes(String(podrucjeId)) ? '' : 'none';
+                });
+
+                var target = document.getElementById('mentori');
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function clearMentorsFilter() {
+                var hint = document.getElementById('mentorsHint');
+                if (hint) hint.textContent = '';
+                document.querySelectorAll('.mentor-row').forEach(function (r) { r.style.display = ''; });
+            }
+
+            function openBooking(mentorId, mentorName) {
+                var idInput = document.getElementById('bookingMentorId');
+                var nameInput = document.getElementById('bookingMentor');
+                var hint = document.getElementById('bookingHint');
+
+                if (idInput) idInput.value = mentorId;
+                if (nameInput) nameInput.value = mentorName || '';
+
+                if (hint) {
+                    hint.textContent = 'Odabran mentor: ' + (mentorName || '') + '. Popuni datum/vrijeme i klikni “Pošalji zahtjev”.';
+                }
+
+                var target = document.getElementById('booking');
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            document.addEventListener('click', function (e) {
+                var goAreasBtn = e.target.closest('.js-go-areas');
+                if (goAreasBtn) {
+                    var vrstaId = goAreasBtn.getAttribute('data-vrsta-id');
+                    var vrstaNaziv = goAreasBtn.getAttribute('data-vrsta-naziv');
+                    goToAreas(vrstaId, vrstaNaziv);
+                    return;
+                }
+
+                var goMentorsBtn = e.target.closest('.js-go-mentors');
+                if (goMentorsBtn) {
+                    var podrucjeId = goMentorsBtn.getAttribute('data-podrucje-id');
+                    var podrucjeNaziv = goMentorsBtn.getAttribute('data-podrucje-naziv');
+                    goToMentors(podrucjeId, podrucjeNaziv);
+                    return;
+                }
+
+                var openBookingBtn = e.target.closest('.js-open-booking');
+                if (openBookingBtn) {
+                    var mentorId = openBookingBtn.getAttribute('data-mentor-id');
+                    var mentorName = openBookingBtn.getAttribute('data-mentor-name');
+                    openBooking(mentorId, mentorName);
+                    return;
+                }
+            });
+
+            var btnClearAreas = document.getElementById('btnClearAreas');
+            if (btnClearAreas) btnClearAreas.addEventListener('click', clearAreasFilter);
+
+            var btnClearMentors = document.getElementById('btnClearMentors');
+            if (btnClearMentors) btnClearMentors.addEventListener('click', clearMentorsFilter);
+        })();
+    </script>
+}

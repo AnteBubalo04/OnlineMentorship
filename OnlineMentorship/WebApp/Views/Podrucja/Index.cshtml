@@ -1,0 +1,28 @@
+﻿@model IEnumerable<WebApp.Models.Podrucje>
+@{
+    Layout = "_Layout";
+}
+<h3>Područja</h3>
+<a class="btn btn-success mb-2" href="/Podrucja/Create">+ Dodaj</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Vrsta djelatnosti</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Naziv</td>
+                <td>@p.VrstaDjelatnosti?.Naziv</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-secondary" href="/Podrucja/Edit/@p.Id">Uredi</a>
+                    <a class="btn btn-sm btn-outline-danger" href="/Podrucja/Delete/@p.Id">Obriši</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

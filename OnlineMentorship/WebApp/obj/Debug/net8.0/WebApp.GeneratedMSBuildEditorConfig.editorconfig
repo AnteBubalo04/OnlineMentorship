@@ -1,0 +1,157 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebApp
+build_property.RootNamespace = WebApp
+build_property.ProjectDir = C:\Users\Ante\Desktop\AnteBubaloProject\OnlineMentorship\WebApp\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Ante\Desktop\AnteBubaloProject\OnlineMentorship\WebApp
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Account/MojeKonzultacije.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxNb2plS29uenVsdGFjaWplLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/KonzultacijeAdmin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS29uenVsdGFjaWplQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Logs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9nc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Mentori/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yaVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Mentori/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yaVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Mentori/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yaVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Mentori/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yaVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/MentorKonzultacije/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yS29uenVsdGFjaWplXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/MentorPodrucja/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yUG9kcnVjamFcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/MentorPodrucja/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yUG9kcnVjamFcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/MentorPodrucja/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudG9yUG9kcnVjamFcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/MyKonzultacije/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTXlLb256dWx0YWNpamVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Podrucja/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcnVjamFcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Podrucja/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcnVjamFcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Podrucja/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcnVjamFcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Podrucja/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kcnVjamFcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Profile/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/PublicHome/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHVibGljSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Shared/_PublicLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QdWJsaWNMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/VrsteDjelatnosti/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVnJzdGVEamVsYXRub3N0aVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/VrsteDjelatnosti/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVnJzdGVEamVsYXRub3N0aVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/VrsteDjelatnosti/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVnJzdGVEamVsYXRub3N0aVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/VrsteDjelatnosti/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVnJzdGVEamVsYXRub3N0aVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ante/Desktop/AnteBubaloProject/OnlineMentorship/WebApp/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-7882z672yd

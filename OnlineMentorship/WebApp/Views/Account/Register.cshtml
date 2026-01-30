@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Registracija";
+    var returnUrl = (string?)ViewData["ReturnUrl"];
+}
+
+<h2>Registracija</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" asp-action="Register">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Ime</label>
+            <input class="form-control" name="Ime" required />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Prezime</label>
+            <input class="form-control" name="Prezime" required />
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Email</label>
+            <input class="form-control" name="Email" type="email" required />
+            <div class="text-muted mt-1">
+                Mentori se moraju registrirati s emailom koji im je admin dodijelio.
+            </div>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Lozinka</label>
+            <input class="form-control" name="Lozinka" type="password" required />
+        </div>
+    </div>
+
+    <button class="btn btn-success mt-3">Registriraj se</button>
+</form>

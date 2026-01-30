@@ -1,0 +1,21 @@
+﻿@model WebApp.Models.Mentor
+@{
+    Layout = "_Layout";
+}
+<h3>Obriši mentora</h3>
+<div class="alert alert-warning">Jeste li sigurni?</div>
+<dl class="row">
+    <dt class="col-sm-3">Ime i prezime</dt>
+    <dd class="col-sm-9">@Model.Ime @Model.Prezime</dd>
+
+    <dt class="col-sm-3">Vrsta djelatnosti</dt>
+    <dd class="col-sm-9">@Model.VrstaDjelatnostiId</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+</dl>
+<form method="post">
+    @Html.AntiForgeryToken()
+    <button class="btn btn-danger">Obriši</button>
+    <a class="btn btn-secondary" href="/Mentori">Odustani</a>
+</form>

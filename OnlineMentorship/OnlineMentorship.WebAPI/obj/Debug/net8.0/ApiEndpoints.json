@@ -1,0 +1,715 @@
+[
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/Auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebApi.DTOs.Auth.UserLoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/Auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebApi.DTOs.Auth.UserRegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "GetAll",
+    "RelativePath": "api/Konzultacija",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "Create",
+    "RelativePath": "api/Konzultacija",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebAPI.DTOs.Konzultacija.CreateKonzultacijaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "Get",
+    "RelativePath": "api/Konzultacija/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "AddOcjena",
+    "RelativePath": "api/Konzultacija/{id}/ocjena",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebApi.DTOs.Konzultacija.CreateOcjenaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "UpdateStatus",
+    "RelativePath": "api/Konzultacija/{id}/status",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebApi.DTOs.Konzultacija.UpdateStatusDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "GetForKorisnik",
+    "RelativePath": "api/Konzultacija/korisnik",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "GetForMentor",
+    "RelativePath": "api/Konzultacija/mentor",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KonzultacijaController",
+    "Method": "GetSve",
+    "RelativePath": "api/Konzultacija/sve",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KorisnikController",
+    "Method": "GetAll",
+    "RelativePath": "api/Korisnik",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KorisnikController",
+    "Method": "Create",
+    "RelativePath": "api/Korisnik",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "korisnik",
+        "Type": "DAL.Models.Korisnik",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KorisnikController",
+    "Method": "Get",
+    "RelativePath": "api/Korisnik/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KorisnikController",
+    "Method": "Update",
+    "RelativePath": "api/Korisnik/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "korisnik",
+        "Type": "DAL.Models.Korisnik",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.KorisnikController",
+    "Method": "Delete",
+    "RelativePath": "api/Korisnik/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.LogsController",
+    "Method": "Count",
+    "RelativePath": "api/Logs/count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.LogsController",
+    "Method": "GetLastN",
+    "RelativePath": "api/Logs/get/{n}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "n",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "GetAll",
+    "RelativePath": "api/Mentor",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "Create",
+    "RelativePath": "api/Mentor",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OnlineMentorship.WebApi.Controllers.CreateMentorDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "Get",
+    "RelativePath": "api/Mentor/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "Update",
+    "RelativePath": "api/Mentor/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "mentor",
+        "Type": "DAL.Models.Mentor",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "Delete",
+    "RelativePath": "api/Mentor/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorController",
+    "Method": "Search",
+    "RelativePath": "api/Mentor/search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ime",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "vrstaId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "podrucjeId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "count",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorPodrucjeController",
+    "Method": "GetAll",
+    "RelativePath": "api/MentorPodrucje",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorPodrucjeController",
+    "Method": "Create",
+    "RelativePath": "api/MentorPodrucje",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "mentorPodrucje",
+        "Type": "DAL.Models.MentorPodrucje",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorPodrucjeController",
+    "Method": "Get",
+    "RelativePath": "api/MentorPodrucje/{mentorId}/{podrucjeId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "mentorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "podrucjeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorPodrucjeController",
+    "Method": "Update",
+    "RelativePath": "api/MentorPodrucje/{mentorId}/{podrucjeId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "mentorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "podrucjeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "mentorPodrucje",
+        "Type": "DAL.Models.MentorPodrucje",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.MentorPodrucjeController",
+    "Method": "Delete",
+    "RelativePath": "api/MentorPodrucje/{mentorId}/{podrucjeId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "mentorId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "podrucjeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.OcjenaKonzultacijeController",
+    "Method": "GetAll",
+    "RelativePath": "api/OcjenaKonzultacije",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.OcjenaKonzultacijeController",
+    "Method": "Create",
+    "RelativePath": "api/OcjenaKonzultacije",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ocjena",
+        "Type": "DAL.Models.OcjenaKonzultacije",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.OcjenaKonzultacijeController",
+    "Method": "Get",
+    "RelativePath": "api/OcjenaKonzultacije/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.OcjenaKonzultacijeController",
+    "Method": "Update",
+    "RelativePath": "api/OcjenaKonzultacije/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "ocjena",
+        "Type": "DAL.Models.OcjenaKonzultacije",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.OcjenaKonzultacijeController",
+    "Method": "Delete",
+    "RelativePath": "api/OcjenaKonzultacije/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "GetAll",
+    "RelativePath": "api/Podrucje",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "Create",
+    "RelativePath": "api/Podrucje",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "podrucje",
+        "Type": "DAL.Models.Podrucje",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "Get",
+    "RelativePath": "api/Podrucje/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "Update",
+    "RelativePath": "api/Podrucje/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "podrucje",
+        "Type": "DAL.Models.Podrucje",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "Delete",
+    "RelativePath": "api/Podrucje/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.PodrucjeController",
+    "Method": "GetByDjelatnostId",
+    "RelativePath": "api/Podrucje/Djelatnost/{djelatnostId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "djelatnostId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.VrstaDjelatnostiController",
+    "Method": "GetAll",
+    "RelativePath": "api/VrstaDjelatnosti",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.VrstaDjelatnostiController",
+    "Method": "Create",
+    "RelativePath": "api/VrstaDjelatnosti",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "vrsta",
+        "Type": "DAL.Models.VrstaDjelatnosti",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.VrstaDjelatnostiController",
+    "Method": "GetById",
+    "RelativePath": "api/VrstaDjelatnosti/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.VrstaDjelatnostiController",
+    "Method": "Update",
+    "RelativePath": "api/VrstaDjelatnosti/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "vrsta",
+        "Type": "DAL.Models.VrstaDjelatnosti",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OnlineMentorship.WebApi.Controllers.VrstaDjelatnostiController",
+    "Method": "Delete",
+    "RelativePath": "api/VrstaDjelatnosti/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
